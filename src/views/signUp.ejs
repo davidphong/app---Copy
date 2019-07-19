@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Register</title>
+    <meta name="generator" content="Bootply" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!--bower:css-->
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css" />
+    <!--endbower-->
+    <!-- bower:js -->
+    <script src="/lib/jquery/dist/jquery.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <!-- endbower -->
+    <!-- inject:css-->
+    <link rel="stylesheet" href="/css/admin_styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- endinject-->
+    <!--inject:js-->
+    <script src="/js/comments.js"></script>
+    <!--endinject-->
+    <!--[if lt IE 9]>
+			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+		<![endif]-->
+</head>
+
+<body>
+    <header class="navbar navbar-bright navbar-fixed-top" role="banner">
+        <div class="container">
+            <div class="navbar-header">
+                <button class="navbar-toggle" type="button" data-toggle="collapse" data-target=".navbar-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+                <a href="/Auth/login" class="navbar-brand">Have an account? Click here to log in.</a>
+            </div>
+            <nav class="collapse navbar-collapse" role="navigation">
+
+            </nav>
+        </div>
+
+
+        <div class="panel-body">
+            <div class="form">
+                <form class="form-validate form-horizontal " class="login-form" name="loginForm" id="loginForm" method="POST" action="/Auth/signUp">
+                    <div class="form-group ">
+                        <label for="fullname" class="control-label col-lg-2">Full name <span class="required">*</span></label>
+                        <div class="col-lg-5">
+                            <input class=" form-control" id="fullname" name="fullname" type="text" size="40" />
+                        </div>
+                    </div>
+
+                    <div class="form-group ">
+                        <label for="username" class="control-label col-lg-2">Username <span class="required">*</span></label>
+                        <div class="col-lg-5">
+                            <input class="form-control " id="username" name="username" type="text" />
+                        </div>
+                    </div>
+                    <div class="form-group ">
+                        <label for="password" class="control-label col-lg-2">Password <span class="required">*</span></label>
+                        <div class="col-lg-5">
+                            <input class="form-control " id="password" name="password" type="password" />
+                        </div>
+                    </div>
+                    <div class="form-group ">
+                        <label for="confirm_password" class="control-label col-lg-2">Confirm Password <span class="required">*</span></label>
+                        <div class="col-lg-5">
+                            <input class="form-control " id="confirm_password" name="confirm_password" type="password" />
+                        </div>
+                    </div>
+                    <div class="form-group ">
+                        <label for="email" class="control-label col-lg-2">Email <span class="required">*</span></label>
+                        <div class="col-lg-5">
+                            <input class="form-control " id="email" name="email" type="email" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-sm-10">
+                            <div>
+                                <label>Are you human?</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group ">
+                        <label for="captcha" class="control-label col-lg-2"><%=captcha[0]%> + <%=captcha[1]%> = : <span class="required">*</span></label>
+                        <div class="col-lg-5">
+                            <input class="form-control " id="captcha" name="captcha" type="text" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-lg-offset-2 col-lg-10">
+                            <button class="btn btn-primary" type="submit">Register</button>
+
+                        </div>
+                    </div>
+                    <% if (userExists) {%>
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-lg-10">
+                            <label>The supplied username is associated with an existing account.</label>
+                        </div>
+                    </div>
+                    <%} else if(correct === false) {%>
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-lg-10">
+                            <label>Incorrect CAPTCHA.</label>
+                        </div>
+                    </div>
+                    <%}%>
+                </form>
+
+
+                <script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+                <script type="text/javascript">
+                    $(function() {
+                        $.fn.serializeObject = function() {
+                            var o = {};
+                            var a = this.serializeArray();
+                            $.each(a, function() {
+                                if (o[this.name] !== undefined) {
+                                    if (!o[this.name].push) {
+                                        o[this.name] = [o[this.name]];
+                                    }
+                                    o[this.name].push(this.value || '');
+                                } else {
+                                    o[this.name] = this.value || '';
+                                }
+                            });
+                            return o;
+                        };
+
+
+                        $("#loginFom").bind("submit", function(evt) {
+                            console.log(JSON.stringify($("#loginForm").serializeObject()));
+
+                            $.ajax({
+                                url: "/Auth/signUp",
+                                type: "POST",
+                                contentType: "application/json",
+                                data: JSON.stringify($("#loginForm").serializeObject()),
+                                success: function(data, textStatus, jqXHR) {
+                                    // do something with your data here.
+                                },
+                                error: function(jqXHR, textStatus, errorThrown) {
+                                    // likewise do something with your error here.
+                                }
+                            });
+
+                            return false;
+                        });
+
+                    });
+
+                </script>
+            </div>
+        </div>
+        <hr>
+        <p align="center">Independent Security Evaluators Web Application Challenge </p>
+        </section>
+        </div>
+        </div>

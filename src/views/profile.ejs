@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Upload Assets</title>
+    <meta name="generator" content="Bootply" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!--bower:css-->
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css" />
+    <!--endbower-->
+    <!-- bower:js -->
+    <script src="/lib/jquery/dist/jquery.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <!-- endbower -->
+    <!-- inject:css-->
+    <link rel="stylesheet" href="/css/admin_styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- endinject-->
+    <!--inject:js-->
+    <script src="/js/comments.js"></script>
+    <!--endinject-->
+    <!--[if lt IE 9]>
+			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+		<![endif]-->
+</head>
+
+<body>
+    <header class="navbar navbar-bright navbar-fixed-top" role="banner">
+        <div class="container">
+            <div class="navbar-header">
+
+                <a href="/Assets" class="navbar-brand">Home</a>
+                <a href="/view/Comments" class="navbar-brand">Comments</a>
+                <a href="/Assets/upload" class="navbar-brand">Upload Asset</a>
+                <a href="/support/chat" class="navbar-brand">Support</a>
+            </div>
+
+            <ul class="nav navbar-right navbar-nav">
+                <li class="dropdown">
+                    <a href="/Assets/search/" class="dropdown-toggle" data-toggle="dropdown"><i class="glyphicon glyphicon-search"></i></a>
+                    <ul class="dropdown-menu" style="padding:12px;">
+                        <form class="form-inline" name="search" id="search" method="POST" action="/Assets/search/">
+                            <button type="submit" class="btn btn-default pull-right"><i class="glyphicon glyphicon-search"></i></button>
+                            <input type="text" name="search" class="form-control pull-left" placeholder="Search">
+                        </form>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="/Auth/profile"><i class="fa fa-user fa-fw"></i> User Profile</a>
+                            <li class="divider"></li>
+                            <li><a href="/logout"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
+                            </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                    </li>
+            </ul>
+        </div>
+    </header>
+
+    <div id="masthead">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <h1>
+                        <p class="lead"></p>
+                    </h1>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-7">
+                    <h1>
+                        <p class="lead"></p>
+                    </h1>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-7">
+                    <h1>
+                        <p class="lead"></p>
+                    </h1>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-7">
+                    <h1>
+                        <p class="lead"></p>
+                    </h1>
+                </div>
+
+            </div>
+        </div>
+        <!-- /cont -->
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="top-spacer"> </div>
+                </div>
+            </div>
+        </div>
+        <!-- /cont -->
+        <div class="container">
+            <div class="row centered">
+                <div class="col-md-4 col-sm-offset-2">
+                    <div class="login-panel panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Change Password</h3>
+                        </div>
+                        <div class="panel-body">
+                            <form role="form" id="passwordForm" method="get" action="/Auth/changePassword" onsubmit="return verifyPassword();">
+                                <div class="form-group">
+                                    <label for="password">Password</label>
+                                    <input name="password" class="form-control" id="password" type="password" placeholder="Password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="verifyPass">Confirm Password</label>
+                                    <input type="password" class="form-control" id="verifyPass" placeholder="Verify Password" onkeyup="verifyPasswordDynamic()">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <span id="confirmMessage" class="confirmMessage"></span>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    <div class="login-panel panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Session History</h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline" id="dataTables-example" role="grid" aria-describedby="dataTables-example_info" style="width: 100%;">
+                                    <thead>
+                                        <tr role="row">
+                                            <th class="sorting" tabindex="0" aria-controls="dataTables-example" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Rendering engine: activate to sort column descending" style="width: 235px;">IP</th>
+                                            <th class="sorting" tabindex="0" aria-controls="dataTables-example" rowspan="1" colspan="1" aria-label="Platform(s): activate to sort column ascending" style="width: 265px;">Date</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+
+                                        <% for(var i=1; i<userDetails.length;i++){%>
+
+                                            <tr class="gradeA odd" role="row">
+                                                <td class="sorting_1">
+                                                    <%=userDetails[i].passwordHash%>
+                                                </td>
+                                                <td>
+                                                    <%=userDetails[i].role%>
+                                                </td>
+                                                <%}%>
+
+                                            </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <hr>
+        <p align="center"> Independent Security Evaluators Web Application Challenge </p>
+    </div>
+</body>
+<script>
+    function verifyPassword() {
+        var p = document.forms["passwordForm"]["password"].value;
+        var p2 = document.forms["passwordForm"]["verifyPass"].value;
+        if (p === p2) {
+            return true;
+        } else {
+            alert("Ensure passwords match");
+            return false;
+        }
+    }
+    
+    function verifyPasswordDynamic() {
+    var p = document.forms["passwordForm"]["password"].value;
+    var p2 = document.forms["passwordForm"]["verifyPass"].value;
+    var m = document.getElementById("confirmMessage");
+    if (p === p2) {
+        m.innerHTML = 'Passwords match';
+    } else if (p2 === '') {
+        m.innerHTML = '';
+    } else {
+        m.innerHTML = "Passwords don't match";
+    }
+}
+
+
+</script>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Support</title>
+    <meta name="generator" content="Bootply" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!--bower:css-->
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css" />
+    <!--endbower-->
+    <!-- bower:js -->
+    <script src="/lib/jquery/dist/jquery.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <!-- endbower -->
+    <!-- inject:css-->
+    <link rel="stylesheet" href="/css/admin_styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- endinject-->
+    <!--inject:js-->
+
+    <script src="/js/comments.js"></script>
+
+    <!--endinject-->
+    <!--[if lt IE 9]>
+			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+		<![endif]-->
+</head>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    $(function() {
+        var socket = io();
+
+        $('form').submit(function() {
+            var message = $('#m').val();
+            var username = '<%=user%>';
+
+            socket.emit('chat message', {
+                message: message,
+                username: username
+            });
+            $('#m').val('');
+            return false;
+        });
+
+        socket.on('chat message', function(d) {
+            $('#messages').append($('<li>').text(d.username + ' : ' + d.message))
+        });
+
+        socket.on('user joined', function(data) {
+            $('#messages').append($('<li>').text('A new user has joined, there are currently ' + data.numOfUsers + ' in this lobby.'));
+        });
+    });
+
+</script>
+
+<body>
+    <header class="navbar navbar-bright navbar-fixed-top navFix" role="banner">
+        <div class="container">
+            <div class="navbar-header">
+
+                <a href="/Assets" class="navbar-brand">Home</a>
+                <a href="/view/Comments" class="navbar-brand">Comments</a>
+                <a href="/Assets/upload" class="navbar-brand">Upload Asset</a>
+                <a href="/support/chat" class="navbar-brand">Support</a>
+            </div>
+
+            <ul class="nav navbar-right navbar-nav">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="/Auth/profile"><i class="fa fa-user fa-fw"></i> User Profile</a>
+                            <li class="divider"></li>
+                            <li><a href="/logout"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
+                            </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                    </li>
+            </ul>
+        </div>
+    </header>
+    <!-- /cont -->
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="top-spacer"> </div>
+            </div>
+        </div>
+    </div>
+    <!-- /cont -->
+
+    </div>
+
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <div class="panel">
+                    <div class="panel-body">
+
+
+
+                        <!--/Support-->
+                        <div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h1 align="center">Support Live Chat</h1>
+                                    <div id="chatbox" style="max-width:100%;height:500px;border:1px solid;overflow:auto; display:flex; flex-direction:column-reverse;">
+                                        <ul id="messages" style="list-style:none; word-wrap: break-word;"></ul>
+                                    </div>
+                                    <form action="">
+                                        <input id="m" class="form-control" placeholder="Ask a question" autocomplete="off">
+                                        <input class="btn btn-primary btn-lg btn-block btn-block" type="submit" value="Send">
+                                    </form>
+                                    <span class="input-group-addon">
+                                                <i class="icon_profile"></i>
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!--/Support-->
+
+                        <div class="container">
+
+                        </div>
+                    </div>
+
+
+                    <hr>
+                    <p align="center">Independent Security Evaluators Web Application Challenge </p>
+                    <script src=/js/comments.js></script>
+                </div>
+                <!--/col-12-->
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

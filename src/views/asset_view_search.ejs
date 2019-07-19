@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Assets</title>
+    <meta name="generator" content="Bootply" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!--bower:css-->
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css" />
+    <!--endbower-->
+    <!-- bower:js -->
+    <script src="/lib/jquery/dist/jquery.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <!-- endbower -->
+    <!-- inject:css-->
+    <link rel="stylesheet" href="/css/admin_styles.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- endinject-->
+    <!--inject:js-->
+    <script src="/js/comments.js"></script>
+    <!--endinject-->
+    <!--[if lt IE 9]>
+			<script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+		<![endif]-->
+</head>
+
+<body>
+    <header class="navbar navbar-bright navbar-fixed-top navFix" role="banner">
+        <div class="container">
+            <div class="navbar-header">
+
+                <a href="/Assets" class="navbar-brand">Home</a>
+                <a href="/view/Comments" class="navbar-brand">Comments</a>
+                <a href="/Assets/upload" class="navbar-brand">Upload Asset</a>
+                <a href="/support/chat" class="navbar-brand">Support</a>
+            </div>
+
+            <ul class="nav navbar-right navbar-nav">
+                <li class="dropdown">
+                    <a href="/Assets/search/" class="dropdown-toggle" data-toggle="dropdown"><i class="glyphicon glyphicon-search"></i></a>
+                    <ul class="dropdown-menu" style="padding:12px;">
+                        <form class="form-inline" name="search" id="search" method="POST" action="/Assets/search/">
+                            <button type="submit" class="btn btn-default pull-right"><i class="glyphicon glyphicon-search"></i></button>
+                            <input type="text" name="search" class="form-control pull-left" placeholder="Search">
+                        </form>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="/Auth/profile"><i class="fa fa-user fa-fw"></i> User Profile</a>
+                            <li class="divider"></li>
+                            <li><a href="/logout"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
+                            </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                    </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>
+                    <h2>
+                        <%-query%>
+                    </h2>
+                    <p class="lead"></p>
+                </h1>
+            </div>
+        </div>
+    </div>
+    <!-- /cont -->
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="top-spacer"> </div>
+            </div>
+        </div>
+    </div>
+    <!-- /cont -->
+
+
+
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <div class="panel">
+                    <div class="panel-body">
+
+
+
+                        <!--/assets-->
+                        <% for(var i=0; i<assets.length;i++){%>
+                            <div class="row" name=<%-query%>>
+                                <br>
+                                <div class="col-md-2 col-sm-3 text-center">
+                                    <a class="story-title" href="/Assets/<%=assets[i].id%>"><img alt="" src="/Assets/thumbnails/<%=assets[i].thumbnailFilename%>" style="width:100px;height:100px" class="img-circle"></a>
+                                </div>
+                                <div class="col-md-10 col-sm-9" name=<%-assets[i].filename%>>
+                                    <h3>
+                                        <%-assets[i].filename%>
+                                    </h3>
+                                    <div class="row">
+                                        <div class="col-xs-9">
+                                            <h4><span class="label label-default"><%-assets[i].owner%></span></h4>
+                                            <h4>
+                                                <small tyle="font-family:courier,'new courier';" class="label label-default"><%-assets[i].date%></small>
+                                            </h4>
+                                            <h4>
+                                                <small style="font-family:courier,'new courier';" class="text-muted"><a href="/Assets/<%-assets[i].id%>" class="text-muted">View Asset</a></small>
+                                            </h4>
+                                        </div>
+                                        <div class="col-xs-3"></div>
+                                    </div>
+                                    <br><br>
+                                </div>
+                            </div>
+                            <%}%>
+                                <!--/assets-->
+
+                                <div class="container">
+
+                                </div>
+                    </div>
+                    <hr>
+                    <p align="center">Independent Security Evaluators Web Application Challenge </p>
+                </div>
+                <!--/col-12-->
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
