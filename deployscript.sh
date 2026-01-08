@@ -1,19 +1,13 @@
 #!/bin/sh
 # Script to Deploy Vuln App
 
-# Set up firewall using ufw
-apt-get update -y
-apt-get install nginx -y
-apt-get install ufw -y
-
-ufw allow 'Nginx HTTP'
-cp nginx.conf /etc/nginx/nginx.conf
+# Firewall/nginx inside the app container was blocking port 9231; drop those installs.
 
 # Change permissions for Assets
 chmod -R 777 assets
 
 # Installing NPM Dependencies
-npm install
+npm install --unsafe-perm
 npm install -g gulp
-npm install -g pm2
+npm install -g pm2@4.2.1
 pm2 start app.js --no-daemon

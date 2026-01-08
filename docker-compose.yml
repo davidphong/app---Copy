@@ -1,31 +1,32 @@
-version: '3'
+version: '2'
 services:
   db:
     build:
       context: .
       dockerfile: mysql_dockerfile
     image: vuln_mysql
+    restart: unless-stopped
     networks:
-        - app-network
+        - app-network9231
   nodejs:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
-        - "3000:3000"
+        - "9231:9231"
     depends_on:
       - db
     image: vuln_nodejs
     restart: on-failure
     networks:
-      - app-network
+      - app-network9231
   webserver:
       image: nginx:mainline-alpine
       restart: unless-stopped
       depends_on:
         - nodejs
       networks:
-        - app-network
+        - app-network9231
 networks:
-  app-network:
+  app-network9231:
     driver: bridge

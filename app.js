@@ -7,7 +7,7 @@ var cors = require('cors');
 const csp = require('content-security-policy');
 var path = require('path');
 
-var port = process.env.PORT || 3000;
+var port = process.env.PORT || 9231;
 
 // Navigation bar
 
@@ -49,7 +49,8 @@ app.use(express.static('src/views'));
 app.use(express.static('assets'));
 
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded());
+// Use urlencoded parser with explicit option to avoid deprecated warning
+app.use(bodyParser.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(fu());
 
@@ -110,11 +111,7 @@ app.use('/conditions', eulaRouter);
 
 
 app.get('/', function (req, res) {
-    if (!(req.cookies.EULA)) {
-        res.redirect('/conditions/eula');
-    } else if (req.cookies.EULA && req.cookies.Description) {
-        res.redirect('/Auth/login');
-    }
+    res.redirect('/Auth/login');
 });
 
 app.get('/logout', function (req, res) {
